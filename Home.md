@@ -1,1 +1,3 @@
-Welcome to the pixELATED wiki!
+Welcome to the pixELATED wiki!  
+
+* [Tools](Tools)
