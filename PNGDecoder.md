@@ -80,7 +80,7 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
 
     ---  
 
-  * Filtering: 
+  * Filtering:  
     Filtering further compresses down data by relating it to previous data. For example if I have to follow numbers '89 89 90 92', I could compress it into '89 0 1 3' by storing the difference with what the previous number represents. PNG currently has four filtering methods as well as no filtering. Each scaline/row in the image can have its own filter and it's indicated by the first byte in that row. The four filtering methods are:  
     * Sub: Value = Current pixel band value - previous pixel band value on same row  
     * Up: Value = Current pixel band value - corresponding pixel on previous row value  
