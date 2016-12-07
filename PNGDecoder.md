@@ -11,8 +11,8 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
    );
    ```  
 
-* The PNG File Format
-  (Bytes are all unsigned big-endian)
+* The PNG File Format  
+  (Bytes are all unsigned big-endian)  
   This image format begins with a file signature followed by chunks.  
   * Signature:  
     * Detect Channel: 1 Byte  
@@ -26,7 +26,10 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
     * Unix Line Feed Character: 1 Byte  
 
     The signature is always (as decimals):  
-    `137 80 78 71 13 10 26 10`
+    `137 80 78 71 13 10 26 10`  
+
+    ---  
+
   * Chunks:  
     PNGs main data structure is a chunk.  
 
@@ -67,13 +70,23 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
       Compressed and filtered image data.  
     * IEND: Image END, indicates the end of the file, always at the end  
 
+    ---  
+
   * Compression:  
     All IDAT chunk data is compressed with the deflate algorithm. The deflate algorithm is a combination Huffman prefix coding and LZ77.  
     * Huffman coding:  
       Huffman coding relies on using the frequency of elements and gives those elements that are most frequent a shorter identifier. It's like renaming the most frequent word in English 'the' to just be 'e'. It also ensures that no identifier is a prefix to another identifier. So if we rename 'the' to 'e', none of our other English words can start with 'e'.  
     * LZ77:  
       Where Huffman coding relied on frequency, LZ77 compression relies on repetition. Take the sentence 'the end is never the end is never the end is never the end' for example. Using LZ77, we find the best repetitions and replace them with the length of the repetition as well as how many spaces but we'd have to go to the previous repetition. So our sentence can become 'the end is never [17,34]the end'. 17 because the start of the repetition is 17 characters back and 34 because from that start we take the next 34 characters (this makes us take some characters that are already taken in our repetition block. 
+
+    ---  
+
   * Filtering: 
+    Filtering further compresses down data by relating it to previous data. For example if I have to follow numbers '89 89 90 92', I could compress it into '89 0 1 3' by storing the difference with what the previous number represents. PNG currently has four filtering methods as well as no filtering. Each scaline/row in the image can have its own filter and it's indicated by the first byte in that row. The four filtering methods are:  
+    * Sub: Value = Current pixel band value - previous pixel band value on same row  
+    * Up: Value = Current pixel band value - corresponding pixel on previous row value  
+    * Average: Value = Current pixel band value - the average of the previous pixel band value on same row and corresponding pixel on previous row value  
+    * Paeth: Value = Current pixel band value - paeth predicted value which takes into account the top, left and top left pixel values  
       
  
 * Decoding
