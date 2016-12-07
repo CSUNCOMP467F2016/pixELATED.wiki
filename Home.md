@@ -1,3 +1,4 @@
 Welcome to the pixELATED wiki!  
 
-* [Tools](Tools)
+* [Tools](Tools)  
+* [Architecture](Architecture)
