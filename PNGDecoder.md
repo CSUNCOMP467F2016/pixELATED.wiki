@@ -7,8 +7,7 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
    ```javascript
    PNGDecoder( 'urltopng.png', function( PNGcanvas ) {  
          //PNGCanvas is a document canvas element   
-      }  
-   );
+   } );
    ```  
 
 * The PNG File Format  
