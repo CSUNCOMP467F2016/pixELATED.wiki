@@ -32,20 +32,48 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
 
     A chunk consists of:
     * Length: 4 Bytes  
-      Length of the data section
+        Length of the data section
     * Chunk Type: 4 Bytes
     * Data: Length Bytes
     * CRC: 4 Bytes  
-      Cyclic Redundancy Code to check for corruption.  
+        Cyclic Redundancy Code to check for corruption.  
     
     Chunk naming:  
       The chunk name indicates what is stored in its data.  
       Each letter in its name can be uppercase [U] or lowercase [l] to indicate more information about the chunk:  
     * First byte: [U] = critical, [l] = ancillary
-      Critical chunks must be understood by both encoders and decoder while ancillary, or supportive, chunks need not be.  
+        Critical chunks must be understood by both encoders and decoder while ancillary, or supportive, chunks need not be.  
     * Second byte: [U] = public, [l] = private
-    * Third byte: currently unused
-    Types of chunks:  
+    * Third byte: currently unused  
+    * Fourth byte: [U] = unsafe to copy, [l] = safe to copy  
+
+    Types of critical chunks:  
+    * IHDR: Image HeaDeR, data about the image, always the first chunk  
+      * Length: 4 Bytes
+      * Chunk Type: 4 Bytes (IHDR)
+      * Width: 4 Bytes
+      * Height: 4 Bytes
+      * Bit Depth: 1 Byte  
+          Bits per channel
+      * Color Type: 1 Byte  
+          Such as greyscale, rgb, rgba, indexed color...
+      * Compression Method: 1 Byte
+      * Filter Method: 1 Byte
+      * Interlace Method: 1 Byte
+      * CRC: 1 Byte  
+    * PLTE: PaLeTtE, used for indexed color, at most one and always before IDAT  
+      The PLTE chunk's data stores rgb values like so: rgbrgbrgbrgbrgbrgb... where the first triplet shall be index 0, the second index 1 and so on.  
+    * IDAT: Image DATa, store the main pixel data, at least zero of them  
+      Compressed and filtered image data.  
+    * IEND: Image END, indicates the end of the file, always at the end  
+
+  * Compression:  
+    All IDAT chunk data is compressed with the deflate algorithm. The deflate algorithm is a combination Huffman prefix coding and LZ77.  
+    * Huffman coding:  
+      Huffman coding relies on using the frequency of elements and gives those elements that are most frequent a shorter identifier. It's like renaming the most frequent word in English 'the' to just be 'e'. It also ensures that no identifier is a prefix to another identifier. So if we rename 'the' to 'e', none of our other English words can start with 'e'.  
+    * LZ77:  
+      Where Huffman coding relied on frequency, LZ77 compression relies on repetition. Take the sentence 'the end is never the end is never the end is never the end' for example. Using LZ77, we find the best repetitions and replace them with the length of the repetition as well as how many spaces but we'd have to go to the previous repetition. So our sentence can become 'the end is never [17,34]the end'. 17 because the start of the repetition is 17 characters back and 34 because from that start we take the next 34 characters (this makes us take some characters that are already taken in our repetition block. 
+  * Filtering: 
       
  
 * Decoding
