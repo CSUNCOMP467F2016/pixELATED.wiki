@@ -2,9 +2,7 @@ COMP 467: Multimedia System Design
 pixELATED (Image Editor Project)
 
 
-[Architecture Doc](https://docs.google.com/a/my.csun.edu/document/d/1J-POOyBSsImax1t2euUXOHUlodp3iWENzi16iUct1ak/edit?usp=sharing)
-
-*Note requires .csun.edu email to view
+[Architecture Doc](https://docs.google.com/a/my.csun.edu/document/d/1J-POOyBSsImax1t2euUXOHUlodp3iWENzi16iUct1ak/edit?usp=sharing) *Note requires .csun.edu email to view
 
 Architecture Document
 
