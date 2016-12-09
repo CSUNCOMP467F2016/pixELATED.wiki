@@ -1,4 +1,4 @@
-Crop by Jose Perez
+# Crop by Jose Perez
 
 The Crop tool gives the user control of a resizable rectangular crop box that can be moved around the image. Once the user is happy with the selection they have made they are able to crop the image and replace the visual canvas with the cropped image. The newly cropped image is adjusted to fit the size of the visual canvas while trying to keep the best resolution that it can at a 16/9 ratio.
 
