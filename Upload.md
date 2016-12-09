@@ -1,3 +1,7 @@
+Essiential to import image from computer. Uses drag and drop functionality as a neat way for the canvas to recive image.
+
+***
+
 The upload tool will upload a file to the canvas. To begin the code will target the pixalated canvas. The tool will then limit image type to png, jpeg, or gif. If any other type is uploaded nothing will happen. The tool works with drag and drop functionality. To upload a file the user simply uploads their image on to the canvas. The image itself will turn in to a canvas file. See more details in the [export](https://github.com/CSUNCOMP467F2016/pixELATED/wiki/Upload) tool's wiki to see how the file is then converted from a canvas to a png type. The code for this tool makes use of the drag and drop html code. It enhances the code allowing users to [drag and drop(dnd)](http://www.w3schools.com/html/html5_draganddrop.asp) from their computer on to a server. Because we do not have a server a devnull.php is used to trick the computer into thinking the file is being uploaded to a server. By changing devnull.php to another server file could connect to the server. Once the file is being dragged on to the canvas and it is not a image type of png, jpeg, or gif the hover function will not recognize the file is not upload-able. Many drag and drop functions can be found in https://developer.mozilla.org/en-US/docs/Web/API/HTML_Drag_and_Drop_API 
 
 -Mohammad Arshad
