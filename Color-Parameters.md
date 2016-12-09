@@ -35,3 +35,7 @@ Each color parameter involves a different algorithm.
 Hue begins with taking the pixel data of the image (which is in RGB), and converting the data to HSL. Then the HSL values are edited appropriately. Finally, the altered HSL values are converted back to RGB, and the visual canvas is updated with the updated RGB values. 
 
 The algorithm for hue, and the other tools, used by Caman can be found [here](https://github.com/meltingice/CamanJS/blob/master/src/lib/filters.coffee).
+
+## Bugs :(
+
+After you commit changes in a color parameters tool and exit, the changes will carry through with every other tool _except the color parameters tools_. In practice, you can currently only use the color parameter tools once if you don't want to lose changes. This is a problem with Caman not being able to remove its initial canvas successfully even after the tool terminates. 
