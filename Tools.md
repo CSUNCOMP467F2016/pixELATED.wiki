@@ -5,7 +5,7 @@
 * [Bucket](Bucket)  
 * [Mirror]()  
 * [PNGDecoder](PNGDecoder)  
-* [Rotate]()  
+* [Rotate](Rotate)  
 * [Upload]()  
 * [Contour](Contour)
 * [Erase](Erase)
