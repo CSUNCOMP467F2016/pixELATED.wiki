@@ -1,3 +1,5 @@
+By: Kyung T Yu
+***
 Quick Description:
 Bucket tool, also known as flood fill, is a tool that fills a wide area with single color. 
 ***
