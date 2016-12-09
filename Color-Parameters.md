@@ -35,7 +35,7 @@ The difference is a measure of difference between black and white in an image. C
 ## Algorithms
 Each color parameter involves a different algorithm. 
 
-Hue begins with taking the pixel data of the image (which is in RGB), and converting the data to HSL. Then the HSL values are edited appropriately. Finally, the altered HSL values are converted back to RGB, and the visual canvas is updated with the updated RGB values. 
+Hue begins with taking the pixel data of the image (which is in RGB), and converting the data to HSL. Then the HSL values are edited appropriately. Finally, the altered HSL values are converted back to RGB, and the visual canvas is updated with the updated RGB values. [here](http://www.niwa.nu/2013/05/math-behind-colorspace-conversions-rgb-hsl/) is a more rigorious breakdown of the RGB-to-HSL conversion. 
 
 The algorithm for hue, and the other tools, used by Caman can be found [here](https://github.com/meltingice/CamanJS/blob/master/src/lib/filters.coffee).
 
