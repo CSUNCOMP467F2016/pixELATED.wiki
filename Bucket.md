@@ -1,3 +1,7 @@
 Quick Description:
+Bucket tool, also known as flood fill, is a tool that fills a wide area with single color. 
 ***
-Bucket tool
+Features:
+Color Picker: Bucket tool uses the same color picker as the brush tool. It uses farbtastic color picker which visually represents the colors and returns the color hex value of the selected color.
+
+Color Check Algorithm: This bucket tool uses color check algorithm to find the correct area for color fill. The algorithm works by learning the color value of the clicked pixel, then checking surrounding pixels for similar color value and after it has completed its search, replacing the area's color with the color hex value selected by the farbtastic color picker. The order in which the pixels are checked is that from the selected pixel, it searches most up pixel for similar color value, then vertically checks every pixel downwards until it hits a pixel whose color value is not similar. While it checks down pixel, if the left or right pixel is also similar color value, it leaves a notice but will do so only once to save process space. After the vertical search is complete, it repeats the vertical search with every pixel that has a notice. This algorithm was initially found in this site (http://www.williammalone.com/articles/html5-canvas-javascript-paint-bucket-tool/) which also have better explanation of the algorithm
