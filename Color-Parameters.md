@@ -23,6 +23,9 @@ The "attribute of a visual sensation according to which an area appears to be si
 ### Saturation
 The "colorfulness of a stimulus relative to its own brightness". The saturation visually affects how colorful the image is. Low saturation will make the image converge to a grayscale; high saturation will make it diverge from this. 
 
+![Saturation example](http://spiff.rit.edu/classes/phys301/lectures/false_color/saturation.jpg)
+Here is a sample demonstration of how the saturation value affects an image. 
+
 ### Brightness
 The "attribute of a visual sensation according to which an area appears to emit more or less light". Brightness is not the same as lightness, which is a dimension in the HSL color space. The lightness is the "brightness relative to the brightness of a similarly illuminated white".
 
