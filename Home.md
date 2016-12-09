@@ -33,9 +33,9 @@ Hold 'shift' to drag and zoom canvas.
     1. Still need to do the actual crop.
   1. Bucket:
     1. Redone bucket tool, zooming still features glitches.
-1. Sepia:
+  1. Sepia:
     1. Tool completed.
-1. Exposure:
+  1. Exposure:
     1. Tool completed.
 * Basic:
   1. Upload
