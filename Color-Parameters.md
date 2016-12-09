@@ -1,4 +1,5 @@
 # Color Parameters (Hue, Saturation, Brightness, Contrast) Tools
+_By: Jack O'Neil_
 
 ## Tool
 
