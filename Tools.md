@@ -9,3 +9,5 @@
 * [Upload]()  
 * [Contour](Contour)
 * [Erase](Erase)
+* [Sepia]()
+* [Exposure]()
