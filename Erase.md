@@ -1,3 +1,5 @@
+By: Kyung T Yu
+***
 Erase Tool & Clear Canvas Tool:
 Erase tool and clear canvas tool are similar in process. Erase tool erases the area given by mouse function while clear canvas tool erases the whole canvas.
 ***
