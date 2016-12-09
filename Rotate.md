@@ -1,3 +1,5 @@
+By: Kyung T Yu
+***
 Rotate Tool:
 Rotate tool rotates the image on the canvas by the angle given.
 ***
