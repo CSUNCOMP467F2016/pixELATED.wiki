@@ -11,3 +11,4 @@
 * [Erase](Erase)
 * [Sepia]()
 * [Exposure]()
+* [Color Parameters] (https://github.com/CSUNCOMP467F2016/pixELATED/wiki/Color-Parameters)
