@@ -8,3 +8,4 @@
 * [Rotate]()  
 * [Upload]()  
 * [Contour](Contour)
+* [Erase](Erase)
