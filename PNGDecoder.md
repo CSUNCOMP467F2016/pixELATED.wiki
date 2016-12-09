@@ -1,4 +1,4 @@
-## PNGDecoder
+## PNGDecoder - Tariq Soliman
 * Overview  
 PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded image. It's not perfect.  
 
@@ -9,6 +9,8 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
          //PNGCanvas is a document canvas element   
    } );
    ```  
+
+      If you'd like to change the image to be decoded, open up scripts/js/app.js and change/comment/uncomment the url parameter for PNGDecoder, save and refresh the page.
 
 * The PNG File Format  
   (Bytes are all unsigned big-endian)  
@@ -72,7 +74,7 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
     ---  
 
   * Compression:  
-    All IDAT chunk data is compressed with the deflate algorithm. The deflate algorithm is a combination Huffman prefix coding and LZ77.  
+    All IDAT chunk data is compressed with the deflate algorithm. The deflate algorithm is a combination Huffman prefix coding and LZ77. Deflate algorithm by [Pako.js](https://github.com/nodeca/pako).  
     * Huffman coding:  
       Huffman coding relies on using the frequency of elements and gives those elements that are most frequent a shorter identifier. It's like renaming the most frequent word in English 'the' to just be 'e'. It also ensures that no identifier is a prefix to another identifier. So if we rename 'the' to 'e', none of our other English words can start with 'e'.  
     * LZ77:  
@@ -88,7 +90,18 @@ PNGDecoder reads the raw bits of a png image and returns a canvas of the decoded
     * Paeth: Value = Current pixel band value - paeth predicted value which takes into account the top, left and top left pixel values  
       
  
-* Decoding
+* Algorithm
+ 1. Get the raw image data  
+ 1. Check the signature  
+ 1. Get the header chunk  
+ 1. Iterate over all chunks after the header chunk until the end chunk  
+ 1. Check for a palette chunk and create the palette if there is one
+ 1. Decompress the data with [Pako.js](https://github.com/nodeca/pako)  
+ 1. Write the data to a canvas  
+    * If it has a palette, read bytes as indices from the palette  
+    * If not, read bytes while applying the above filters  
+ 1. Return that canvas  
+
 * Resources
     * [PNG Specification](https://www.w3.org/TR/PNG/)
     * [PNG Compression](http://www.zlib.org/feldspar.html) 
