@@ -2,7 +2,7 @@
 * [Colorize]()  
 * [Crop]()  
 * [Brush]()  
-* [Bucket]()  
+* [Bucket](Bucket)  
 * [Mirror]()  
 * [PNGDecoder](PNGDecoder)  
 * [Rotate]()  
