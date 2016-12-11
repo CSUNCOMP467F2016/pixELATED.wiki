@@ -1,1 +1,3 @@
-The Noise function ... 
+Noise (Chris Silva)
+
+The noise function belongs to a library of JavaScript functions named CamanJS. The noise function is a simple function with just one parameter, which can range from 0 to infinity. The infinity value is unnecessary because at a certain value enough noise can be added that it completely drowns out the image. For this image editor, a value of 300 was found to be enough. All that the noise function does is add small spots of white, grey and black, giving the image a grimy look. The higher the value of the parameter, the more white, grey and black spots are added to the image. The way the noise function gets its value is by HTML input sliders that send a value to a function, and the function sends the value to the noise function.
